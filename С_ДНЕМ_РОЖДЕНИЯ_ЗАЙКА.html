@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>❤️ С ДР ПИСЯ</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+body{
+  margin:0;
+  background:#0e0e1f;
+  font-family:'Caveat',cursive;
+  color:white;
+  overflow-x:hidden;
+}
+.start{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+.gift{
+  font-size:140px;
+  cursor:pointer;
+  transition:0.6s;
+}
+.gift:hover{transform:scale(1.3) rotate(10deg);}
+.textStart{font-size:44px;text-align:center;}
+.content{display:none;padding-bottom:200px;}
+.block{
+  opacity:0;
+  text-align:center;
+  margin:150px 0;
+  position:relative;
+}
+.bg{
+  max-width:400px;
+  width:80%;
+  height:auto;
+  object-fit:contain;
+  border-radius:15px;
+  box-shadow:0 0 30px rgba(255,255,255,0.2);
+  margin:auto;
+  display:block;
+  opacity:0;
+}
+.typing{
+  margin-top:10px;
+  font-size:28px;
+  max-width:700px;
+  margin-left:auto;
+  margin-right:auto;
+  text-align:center;
+  position:relative;
+}
+canvas{position:fixed;top:0;left:0;z-index:-1;}
+.fire{
+  position:fixed;width:8px;height:8px;
+  background:white;border-radius:50%;
+  pointer-events:none;z-index:999;
+}
+#finalHeart{
+  display:none;
+  position:relative;
+  font-size:120px;
+  cursor:pointer;
+  color:#ff5a5a;
+  margin:80px auto 0 auto;
+  text-align:center;
+}
+#clickHere{
+  font-size:20px;
+  margin-top:10px;
+  text-align:center;
+  color:#ff5a5a;
+}
+#finalHeart:hover{transform:scale(1.2);transition:0.3s;}
+@keyframes float{
+  0%{transform:translate(0,0);}
+  50%{transform:translate(0,-10px);}
+  100%{transform:translate(0,0);}
+}
+.textParticlesCanvas{
+  position:absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  pointer-events:none;
+  z-index:-1;
+}
+</style>
+</head>
+<body>
+
+<!-- 🎵 Музыка -->
+<audio id="bgMusic" src="music.mp3" loop></audio>
+
+<canvas id="canvas"></canvas>
+
+<div class="start" id="start">
+  <div class="gift" onclick="openLove()">🎁</div>
+  <div class="textStart">НУ ЧТО, ЗАЙКА, НАЖИМАЙ</div>
+</div>
+
+<div class="content" id="content">
+  <div class="block" data-photo="photo1.jpg" data-text="Ну что, котеночек) А вот и подарочек! Я поздравляю тебя с днем рождения, радость моя, листай ниже)"></div>
+  <div class="block" data-photo="photo2.jpg" data-text="Любовь моя, мы уже столько прошли с тобой и столько пройдем, но сейчас я хочу написать не про нас, а конкретно про ТЕБЯ! Ты уникальный человек, я никогда не встречал кого-то такого же осознанного, такого вайбового, такого понимающего и такого офигенного человека..."></div>
+  <div class="block" data-photo="photo3.jpg" data-text="Я обожаю твой мозг. ХАХАХАХАХ, клянусь, я обожаю то как ты мыслишь, обожаю то как ты думаешь, обожаю то как ты рассуждаешь, ты идеал для меня и я безумно тобой восхищаюсь, это не передать словами, но я попытаюсь) ЛИСТАЙ НИЖЕ!"></div>
+  <div class="block" data-photo="photo4.jpg" data-text="Я обожаю обсуждать с тобой что-то, даже когда я делюсь с тобой какими-то своими мыслями и вижу твою реакцию - каждый раз нахожу для себя что-то новое, чему-то учусь, что-то подмечаю для себя и это бесценно, я очень рад, что у меня такая девушка, а так же... НИЖЕ ЛИСТАИ"></div>
+  <div class="block" data-photo="photo5.jpg" data-text="То насколько ты понимающая, то какую атмосферу ты создаешь, когда не нужно носить какую-то маску, когда я могу просто быть самим собой, я безумно это ценю, это наша общая заслуга, но именно С ТОБОЙ я пришел к такому и именно с тобой я и дальше хочу продолжать строить такие комфортные отношения. Не просто комфортные, а... Я даже не знаю, родные? Я ведь правда считаю тебя своей семьей, зайка моя)"></div>
+  <div class="block" data-photo="photo6.jpg" data-text="ОХХХ А ЕЩОООО, то что у тебя щас происходит в жизни, касательно сферы фото и вот студии, это же... Бляха, это шикарно, то что ты делаешь - шикарно. Я желаю тебе лишь вдохновения, т.к я на 100% уверен, что у тебя все получится и даже не переживаю за это, ты нашла себя, тебе это в кайф, не останавливайся, любимая!"></div>
+  <div class="block" data-photo="photo7.jpg" data-text="Я еще раз поздравляю тебя с днем рождения, с днем твоего блин рождения, с днем рождения самой офигенной девочки в мире! Я очень, очень, очень, ОЧЕНЬ СИЛЬНО БЛИН ЛЮБЛЮ ТЕБЯ И ИСКРЕННЕ, еще раз, ПОЗДРАВЛЯЮ НАФИГ!!! Тьмок тебя)"></div>
+</div>
+
+<div id="finalHeart">❤️</div>
+<div id="clickHere">ПОНАЖИМАЙ СЮДА</div>
+
+<script>
+// --- ФОН (большие частицы) ---
+let canvas=document.getElementById("canvas");
+let ctx=canvas.getContext("2d");
+function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+resize(); window.addEventListener("resize",resize);
+let scrollPower=0;
+window.addEventListener("scroll",()=>{scrollPower=25;});
+let particles=[];
+for(let i=0;i<120;i++){
+  particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2+1,dx:(Math.random()-0.5)*0.5,dy:(Math.random()-0.5)*0.5,a:Math.random()*0.5+0.3});
+}
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle="rgba(160,180,255,"+p.a+")";
+    ctx.fill();
+    p.x+=p.dx;
+    p.y+=p.dy - scrollPower*0.15;
+    if(p.x<0)p.x=canvas.width;
+    if(p.x>canvas.width)p.x=0;
+    if(p.y<0)p.y=canvas.height;
+    if(p.y>canvas.height)p.y=0;
+  });
+  scrollPower*=0.9;
+  requestAnimationFrame(draw);
+}
+draw();
+
+// --- ФЕЙЕРВЕРК ---
+function createFire(x,y,count=20){
+  for(let i=0;i<count;i++){
+    let f=document.createElement("div");
+    f.className="fire";
+    document.body.appendChild(f);
+    f.style.left=x+"px";
+    f.style.top=y+"px";
+    let angle=Math.random()*2*Math.PI;
+    let speed=Math.random()*3+1.5;
+    let dx=Math.cos(angle)*speed;
+    let dy=Math.sin(angle)*speed;
+    let life=40;
+    let anim=setInterval(()=>{
+      life--;
+      f.style.left=(f.offsetLeft+dx)+"px";
+      f.style.top=(f.offsetTop+dy)+"px";
+      f.style.opacity=life/40;
+      if(life<=0){clearInterval(anim);f.remove();}
+    },15);
+  }
+}
+
+// --- НАЖАТИЕ НА ПОДАРОК ---
+function openLove(){
+  document.getElementById("start").style.display="none";
+  document.getElementById("content").style.display="block";
+  window.addEventListener('scroll', checkBlocks);
+  checkBlocks();
+
+  // --- ВКЛЮЧАЕМ МУЗЫКУ С ПЛАВНЫМ НАРАСТАНИЕМ ---
+  const music = document.getElementById('bgMusic');
+  music.volume = 0;
+  music.play().catch(()=>{});
+  let vol = 0;
+  let fade = setInterval(()=>{
+    vol += 0.01;
+    if(vol >= 0.5){ // макс громкость (0-1)
+      vol = 0.5;
+      clearInterval(fade);
+    }
+    music.volume = vol;
+  }, 100);
+
+  // --- СИЛЬНЫЕ ЭФФЕКТЫ ---
+  createFire(window.innerWidth/2, window.scrollY + window.innerHeight/2, 25);
+  createFire(window.innerWidth/3, window.scrollY + window.innerHeight/3, 20);
+  createFire(window.innerWidth*0.7, window.scrollY + window.innerHeight*0.5, 20);
+}
+
+// --- ПОЯВЛЕНИЕ БЛОКОВ ---
+function checkBlocks(){
+  document.querySelectorAll('.block').forEach(block=>{
+    if(!block.dataset.shown){
+      let rect=block.getBoundingClientRect();
+      if(rect.top < window.innerHeight - 100){
+        showBlock(block);
+        block.dataset.shown=true;
+      }
+    }
+  });
+}
+
+// --- ПОКАЗ БЛОКА ---
+function showBlock(block){
+  let photo=block.dataset.photo;
+  let text=block.dataset.text;
+  block.innerHTML=`<img class="bg" src="${photo}"><div class="typing"></div><canvas class="textParticlesCanvas"></canvas>`;
+  block.style.opacity=1;
+
+  createFire(window.innerWidth/2, window.scrollY + window.innerHeight/2, 25);
+
+  let img=block.querySelector('.bg');
+  img.style.opacity=0;
+
+  let effects=[
+    {x:-300,y:0,r:0.1,s:0.7},
+    {x:300,y:0,r:-0.1,s:0.7},
+    {x:0,y:-200,r:0.2,s:0.6},
+    {x:0,y:200,r:-0.2,s:0.6},
+    {x:-200,y:-100,r:0.15,s:0.65},
+    {x:200,y:100,r:-0.15,s:0.65},
+    {x:0,y:0,r:0.05,s:0.8}
+  ];
+  let e=effects[Math.floor(Math.random()*effects.length)];
+  img.style.transform=`translate(${e.x}px,${e.y}px) rotate(${e.r}turn) scale(${e.s})`;
+  setTimeout(()=>{
+    img.style.opacity=1;
+    img.style.transform='translate(0,0) rotate(0turn) scale(1)';
+    img.style.transition='all 1.2s ease';
+    img.style.animation='float 4s ease-in-out infinite alternate';
+  },50);
+
+  typeText(block,text,30);
+  animateTextParticles(block);
+
+  if(block.nextElementSibling===null){
+    setTimeout(()=>{
+      document.getElementById('finalHeart').style.display='block';
+      document.getElementById('clickHere').style.display='block';
+    },700);
+  }
+}
+
+// --- ПЕЧАТАНИЕ ---
+function typeText(block,text,speed){
+  let el=block.querySelector('.typing');
+  el.textContent="";
+  let i=0;
+  function add(){
+    if(i<text.length){
+      el.textContent+=text[i];
+      i++;
+      setTimeout(add,speed);
+    }
+  }
+  add();
+}
+
+// --- ЧАСТИЦЫ ОТ ТЕКСТА ---
+function animateTextParticles(block){
+  let canvas = block.querySelector('.textParticlesCanvas');
+  let typingDiv = block.querySelector('.typing');
+  canvas.width = typingDiv.clientWidth;
+  canvas.height = typingDiv.clientHeight;
+  let ctx = canvas.getContext('2d');
+
+  let sparks = [];
+  for(let i=0;i<30;i++){
+    sparks.push({
+      x:Math.random()*canvas.width,
+      y:canvas.height,
+      r:Math.random()*1+0.5,
+      dy: -(Math.random()*0.2 + 0.1)
+    });
+  }
+
+  function drawSparks(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    sparks.forEach(s=>{
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+      ctx.fillStyle=`rgba(255,255,255,${0.1 + 0.2*Math.sin(Date.now()/200 + s.x)})`;
+      ctx.fill();
+      s.y += s.dy - scrollPower*0.05;
+      if(s.y<0){
+        s.y=canvas.height;
+        s.x=Math.random()*canvas.width;
+      }
+    });
+    requestAnimationFrame(drawSparks);
+  }
+  drawSparks();
+}
+
+// --- НАЖАТИЕ НА СЕРДЦЕ ---
+const heart=document.getElementById("finalHeart");
+const phrases=["ТЫ МОЯ ЗАЙКА","Я ЛЮБЛЮ ТЕБЯ","С ДНЕМ РОЖДЕНИЯ","МОЕ СОЛНЫШКО","ЛЮБЛЮ ТЕБЯ"];
+let maxTexts=15;
+heart.addEventListener("click",()=>{
+  if(document.querySelectorAll('.heartText').length>=maxTexts) return;
+  let text=document.createElement("div");
+  text.className='heartText';
+  text.textContent=phrases[Math.floor(Math.random()*phrases.length)];
+  text.style.position="fixed";
+  text.style.left=Math.random()*(window.innerWidth-200)+"px";
+  text.style.top=Math.random()*(window.innerHeight-200)+"px";
+  text.style.fontSize="32px";
+  text.style.color="#ff5a5a";
+  text.style.fontFamily="'Caveat', cursive";
+  text.style.zIndex=999;
+  document.body.appendChild(text);
+  createFire(parseInt(text.style.left)+50,parseInt(text.style.top)+10,10);
+  setTimeout(()=>{ text.remove(); },3000);
+});
+</script>
+
+</body>
+</html>
